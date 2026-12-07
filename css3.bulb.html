@@ -93,9 +93,9 @@ SOFTWARE.
         /* using ::before and ::after allows rotation as a single element */
         .bulb {
             border-radius: 100% 100% 50% 50%;
-            height: 2.5em;
+            height: 2.75em;
             position: relative;
-            transform: rotate(180deg);
+            /*transform: rotate(180deg);*/
             width: 2em;
         }
 
@@ -116,31 +116,31 @@ SOFTWARE.
             border-radius: 0 0 0.25em 0.25em;
             content: "";
             height: 1em;
-            left: 0.25em;
+            left: 0.375em;
             position: absolute;
-            top: 2.75em;
-            width: 1.5em;
+            top: 3em;
+            width: 1.25em;
         }
 
         .bulb-red,
         .bulb-red::before {
             animation: blink-red 2s steps(1, start) infinite;
-            background-color: #900;
-            box-shadow: 0 0 1em 0.25em #900;
+            background-color: #f33;
+            box-shadow: 0 0 1em 0.25em #f33;
         }
 
         .bulb-green,
         .bulb-green::before {
             animation: blink-green 2s steps(1, start) infinite;
-            background-color: #090;
-            box-shadow: 0 0 1em 0.25em #090;
+            background-color: #3f3;
+            box-shadow: 0 0 1em 0.25em #3f3;
         }
 
         .bulb-blue,
         .bulb-blue::before {
             animation: blink-blue 2s steps(1, start) infinite;
-            background-color: #00c;
-            box-shadow: 0 0 1em 0.25em #00c;
+            background-color: #33f;
+            box-shadow: 0 0 1em 0.25em #33f;
         }
 
         .bulb-burned-out,
