@@ -95,7 +95,7 @@ SOFTWARE.
             border-radius: 100% 100% 50% 50%;
             height: 2.75em;
             position: relative;
-            transform: rotate(180deg);
+            transform: rotate(175deg);
             width: 2em;
         }
 
@@ -149,6 +149,11 @@ SOFTWARE.
             /* works for any color, skips to animation end */
             animation-fill-mode: forwards;
             animation-iteration-count: 0;
+        }
+
+        /* reverse rotation of every other bulb */
+        :nth-child(odd of .bulb) {
+            transform: rotate(185deg);
         }
     </style>
 </head>
