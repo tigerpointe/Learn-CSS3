@@ -54,7 +54,7 @@ SOFTWARE.
             background-color: #2c3e50;
             color: #fff;
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             font-family: sans-serif;
             /* root font size minimum, preferred, maximum */
             font-size: clamp(0.75rem, calc(0.75rem + 2vw), 3rem);
@@ -89,6 +89,16 @@ SOFTWARE.
                 background-color: #006;
                 box-shadow: none;
             }
+        }
+
+        /*  flex row cotainer with top padding */
+        .bulb-string {
+            border-radius: 5%;
+            border-top: 0.15em solid #333;
+            display: flex;
+            flex-direction: row;
+            gap: 1em;
+            padding-top: 0.75em;
         }
 
         /* using ::before and ::after allows rotation as a single element */
@@ -160,13 +170,15 @@ SOFTWARE.
 </head>
 
 <body>
-    <div class="bulb bulb-red"></div>
-    <div class="bulb bulb-green"></div>
-    <div class="bulb bulb-blue"></div>
+    <div class="bulb-string">
+        <div class="bulb bulb-red"></div>
+        <div class="bulb bulb-green"></div>
+        <div class="bulb bulb-blue"></div>
 
-    <div class="bulb bulb-red bulb-burned-out"></div>
-    <div class="bulb bulb-green"></div>
-    <div class="bulb bulb-blue"></div>
+        <div class="bulb bulb-red bulb-burned-out"></div>
+        <div class="bulb bulb-green"></div>
+        <div class="bulb bulb-blue"></div>
+    </div>
 </body>
 
 </html>
