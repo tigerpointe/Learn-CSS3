@@ -91,7 +91,7 @@ SOFTWARE.
             }
         }
 
-        /*  flex row container with padded top for screw base */
+        /*  flex row container with padded top as bulb connector */
         .bulb-string {
             border-radius: 5%;
             border-top: 0.15em solid #333;
@@ -101,7 +101,7 @@ SOFTWARE.
             padding-top: 0.75em;
         }
 
-        /* using ::before and ::after allows rotation as a single element */
+        /* ::before and ::after allows rotation as a single element */
         .bulb {
             border-radius: 100% 100% 50% 50%;
             height: 2.75em;
@@ -121,7 +121,7 @@ SOFTWARE.
         }
 
         .bulb::after {
-            /* stripes for screw base */
+            /* striped gradient as screw base */
             background: repeating-linear-gradient(to bottom,
                     #777,
                     #333 0.25em);
@@ -157,12 +157,12 @@ SOFTWARE.
 
         .bulb-burned-out,
         .bulb-burned-out::before {
-            /* works for any color, skips to animation end */
+            /* works for any color by skipping to animation end */
             animation-fill-mode: forwards;
             animation-iteration-count: 0;
         }
 
-        /* reverses rotation of every other bulb */
+        /* reverse rotation of every other bulb */
         :nth-child(odd of .bulb) {
             transform: rotate(185deg);
         }
@@ -170,7 +170,7 @@ SOFTWARE.
 </head>
 
 <body>
-    <div class="bulb-string">
+    <div class="bulb-string" role="img" aria-label="blinking bulbs">
         <div class="bulb bulb-red"></div>
         <div class="bulb bulb-green"></div>
         <div class="bulb bulb-blue"></div>
