@@ -102,10 +102,10 @@ SOFTWARE.
             background-color: inherit;
             clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
             content: "";
-            height: 1.5em;
+            height: 1.65em;
             left: 0;
             position: absolute;
-            top: 1.5em;
+            top: 1.35em;
             width: 2em;
         }
 
@@ -148,7 +148,7 @@ SOFTWARE.
         }
 
         /* reverse rotation of every other bulb */
-        :nth-child(odd of .bulb) {
+        .bulb-string .bulb:nth-child(odd) {
             transform: rotate(185deg);
         }
     </style>
