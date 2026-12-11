@@ -73,6 +73,12 @@ SOFTWARE.
     <style type="text/css">
         /* blink-off for entire bulb */
         @keyframes bulb-blink {
+
+            0%,
+            100% {
+                filter: brightness(100%);
+            }
+
             50% {
                 box-shadow: none;
                 filter: brightness(50%);
@@ -81,6 +87,12 @@ SOFTWARE.
 
         /* undo blink-off for screw base */
         @keyframes bulb-no-blink {
+
+            0%,
+            100% {
+                filter: brightness(100%);
+            }
+
             50% {
                 filter: brightness(200%);
             }
