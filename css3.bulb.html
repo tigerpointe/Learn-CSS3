@@ -8,6 +8,7 @@ Demonstrates new CSS3 features, like view ports and flex layouts.
 https://github.com/tigerpointe/Learn-CSS3
 2026-12-04 scott-s Initial release.
 2026-12-07 scott-s Added irregular rotation and blinking.
+2026-12-11 scott-s Updated blinking to use brightness.
 
 Please consider giving to cancer research:
 https://braintumor.org/
@@ -70,28 +71,14 @@ SOFTWARE.
 
     <!-- Bulb styles -->
     <style type="text/css">
-        @keyframes blink-red {
+        @keyframes bulb-blink {
             50% {
-                background-color: #600;
                 box-shadow: none;
+                filter: brightness(0.5);
             }
         }
 
-        @keyframes blink-green {
-            50% {
-                background-color: #060;
-                box-shadow: none;
-            }
-        }
-
-        @keyframes blink-blue {
-            50% {
-                background-color: #006;
-                box-shadow: none;
-            }
-        }
-
-        /* flex row container with padded top as bulb connector */
+        /* flex row container with padded top as bulb connector string */
         .bulb-string {
             border-radius: 5%;
             border-top: 0.15em solid #333;
@@ -101,7 +88,7 @@ SOFTWARE.
             padding-top: 0.75em;
         }
 
-        /* ::before and ::after allows rotation as a single element */
+        /* ::before and ::after allow markup as a single element */
         .bulb {
             border-radius: 100% 100% 50% 50%;
             height: 2.75em;
@@ -111,6 +98,8 @@ SOFTWARE.
         }
 
         .bulb::before {
+            /* polygon as tapered neck, must inherit background */
+            background-color: inherit;
             clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
             content: "";
             height: 1.5em;
@@ -134,32 +123,28 @@ SOFTWARE.
             width: 1.25em;
         }
 
-        .bulb-red,
-        .bulb-red::before {
-            animation: blink-red 2.25s steps(1, start) infinite;
+        .bulb-red {
+            animation: bulb-blink 2.25s steps(1, start) infinite;
             background-color: #f33;
             box-shadow: 0 0 1em 0.25em #f33;
         }
 
-        .bulb-green,
-        .bulb-green::before {
-            animation: blink-green 2.5s steps(1, start) infinite;
+        .bulb-green {
+            animation: bulb-blink 2.5s steps(1, start) infinite;
             background-color: #3f3;
             box-shadow: 0 0 1em 0.25em #3f3;
         }
 
-        .bulb-blue,
-        .bulb-blue::before {
-            animation: blink-blue 2.75s steps(1, start) infinite;
+        .bulb-blue {
+            animation: bulb-blink 2.75s steps(1, start) infinite;
             background-color: #33f;
             box-shadow: 0 0 1em 0.25em #33f;
         }
 
-        .bulb-burned-out,
-        .bulb-burned-out::before {
-            /* works for any color by skipping to animation end */
-            animation-fill-mode: forwards;
-            animation-iteration-count: 0;
+        .bulb-burned-out {
+            animation: none;
+            box-shadow: none;
+            filter: brightness(0.5);
         }
 
         /* reverse rotation of every other bulb */
