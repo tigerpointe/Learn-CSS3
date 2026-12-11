@@ -8,7 +8,6 @@ Demonstrates new CSS3 features, like view ports and flex layouts.
 https://github.com/tigerpointe/Learn-CSS3
 2026-12-04 scott-s Initial release.
 2026-12-07 scott-s Added irregular rotation and blinking.
-2026-12-11 scott-s Updated colors to use brightness function.
 
 Please consider giving to cancer research:
 https://braintumor.org/
@@ -71,34 +70,28 @@ SOFTWARE.
 
     <!-- Bulb styles -->
     <style type="text/css">
-        /* blink-off for entire bulb */
-        @keyframes bulb-blink {
-
-            0%,
-            100% {
-                filter: brightness(100%);
-            }
-
+        @keyframes blink-red {
             50% {
+                background-color: #600;
                 box-shadow: none;
-                filter: brightness(50%);
             }
         }
 
-        /* undo blink-off for screw base */
-        @keyframes bulb-no-blink {
-
-            0%,
-            100% {
-                filter: brightness(100%);
-            }
-
+        @keyframes blink-green {
             50% {
-                filter: brightness(200%);
+                background-color: #060;
+                box-shadow: none;
             }
         }
 
-        /* flex row container with padded top as bulb connector string */
+        @keyframes blink-blue {
+            50% {
+                background-color: #006;
+                box-shadow: none;
+            }
+        }
+
+        /* flex row container with padded top as bulb connector */
         .bulb-string {
             border-radius: 5%;
             border-top: 0.15em solid #333;
@@ -108,7 +101,7 @@ SOFTWARE.
             padding-top: 0.75em;
         }
 
-        /* ::before and ::after define bulb as single element */
+        /* ::before and ::after allows rotation as a single element */
         .bulb {
             border-radius: 100% 100% 50% 50%;
             height: 2.75em;
@@ -118,8 +111,6 @@ SOFTWARE.
         }
 
         .bulb::before {
-            /* polygon as tapered neck, must inherit background color */
-            background-color: inherit;
             clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
             content: "";
             height: 1.5em;
@@ -143,46 +134,32 @@ SOFTWARE.
             width: 1.25em;
         }
 
-        .bulb-red {
-            animation: bulb-blink 2.25s steps(1, start) infinite;
+        .bulb-red,
+        .bulb-red::before {
+            animation: blink-red 2.25s steps(1, start) infinite;
             background-color: #f33;
             box-shadow: 0 0 1em 0.25em #f33;
         }
 
-        .bulb-red::after {
-            animation: bulb-no-blink 2.25s steps(1, start) infinite;
-        }
-
-        .bulb-green {
-            animation: bulb-blink 2.5s steps(1, start) infinite;
+        .bulb-green,
+        .bulb-green::before {
+            animation: blink-green 2.5s steps(1, start) infinite;
             background-color: #3f3;
             box-shadow: 0 0 1em 0.25em #3f3;
         }
 
-        .bulb-green::after {
-            animation: bulb-no-blink 2.5s steps(1, start) infinite;
-        }
-
-        .bulb-blue {
-            animation: bulb-blink 2.75s steps(1, start) infinite;
+        .bulb-blue,
+        .bulb-blue::before {
+            animation: blink-blue 2.75s steps(1, start) infinite;
             background-color: #33f;
             box-shadow: 0 0 1em 0.25em #33f;
         }
 
-        .bulb-blue::after {
-            animation: bulb-no-blink 2.75s steps(1, start) infinite;
-        }
-
-        /* remove animation and dim */
-        .bulb-burned-out {
-            animation: none;
-            box-shadow: none;
-            filter: brightness(50%);
-        }
-
-        .bulb-burned-out:after {
-            animation: none;
-            filter: brightness(200%);
+        .bulb-burned-out,
+        .bulb-burned-out::before {
+            /* works for any color by skipping to animation end */
+            animation-fill-mode: forwards;
+            animation-iteration-count: 0;
         }
 
         /* reverse rotation of every other bulb */
