@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<!--
+Christmas 2026
+
+Demonstrates new CSS3 features, like view ports and flex layouts.
+
+https://github.com/tigerpointe/Learn-CSS3
+2026-12-04 scott-s Initial release.
+2026-12-07 scott-s Added irregular rotation and blinking.
+
+Please consider giving to cancer research:
+https://braintumor.org/
+https://www.cancer.org/
+
+MIT License
+
+Copyright (c) 2026 TigerPointe Software, LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="keywords" content="css, html, bulbs, lights, christmas" />
+    <meta name="description" content="Displays CSS3 light bulbs" />
+    <meta name="author" content="TigerPointe Software, LLC" />
+    <title>CSS3 Bulbs</title>
+
+    <!-- Page styles (not related to bulbs) -->
+    <style type="text/css">
+        body {
+            align-items: center;
+            background-color: #2c3e50;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            font-family: sans-serif;
+            /* root font size minimum, preferred, maximum */
+            font-size: clamp(0.75rem, calc(0.75rem + 2vw), 3rem);
+            gap: 1em;
+            justify-content: center;
+            margin: 0;
+            /* 100vh for older browsers, usually having fixed heights */
+            min-height: 100vh;
+            /* 100svh for mobile browsers, allows for expanding toolbars */
+            min-height: 100svh;
+        }
+    </style>
+
+    <!-- Bulb styles -->
+    <style type="text/css">
+        @keyframes blink-red {
+            50% {
+                background-color: #600;
+                box-shadow: none;
+            }
+        }
+
+        @keyframes blink-green {
+            50% {
+                background-color: #060;
+                box-shadow: none;
+            }
+        }
+
+        @keyframes blink-blue {
+            50% {
+                background-color: #006;
+                box-shadow: none;
+            }
+        }
+
+        /* flex row container with padded top as bulb connector */
+        .bulb-string {
+            border-radius: 5%;
+            border-top: 0.15em solid #333;
+            display: flex;
+            flex-direction: row;
+            gap: 1em;
+            padding-top: 0.75em;
+        }
+
+        /* ::before and ::after allows rotation as a single element */
+        .bulb {
+            border-radius: 100% 100% 50% 50%;
+            height: 2.75em;
+            position: relative;
+            transform: rotate(175deg);
+            width: 2em;
+        }
+
+        .bulb::before {
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+            content: "";
+            height: 1.5em;
+            left: 0;
+            position: absolute;
+            top: 1.5em;
+            width: 2em;
+        }
+
+        .bulb::after {
+            /* striped gradient as screw base */
+            background: repeating-linear-gradient(to bottom,
+                    #777,
+                    #333 0.25em);
+            border-radius: 0 0 0.25em 0.25em;
+            content: "";
+            height: 1em;
+            left: 0.375em;
+            position: absolute;
+            top: 3em;
+            width: 1.25em;
+        }
+
+        .bulb-red,
+        .bulb-red::before {
+            animation: blink-red 2.25s steps(1, start) infinite;
+            background-color: #f33;
+            box-shadow: 0 0 1em 0.25em #f33;
+        }
+
+        .bulb-green,
+        .bulb-green::before {
+            animation: blink-green 2.5s steps(1, start) infinite;
+            background-color: #3f3;
+            box-shadow: 0 0 1em 0.25em #3f3;
+        }
+
+        .bulb-blue,
+        .bulb-blue::before {
+            animation: blink-blue 2.75s steps(1, start) infinite;
+            background-color: #33f;
+            box-shadow: 0 0 1em 0.25em #33f;
+        }
+
+        .bulb-burned-out,
+        .bulb-burned-out::before {
+            /* works for any color by skipping to animation end */
+            animation-fill-mode: forwards;
+            animation-iteration-count: 0;
+        }
+
+        /* reverse rotation of every other bulb */
+        :nth-child(odd of .bulb) {
+            transform: rotate(185deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bulb-string" role="img" aria-label="blinking bulbs">
+        <div class="bulb bulb-red"></div>
+        <div class="bulb bulb-green"></div>
+        <div class="bulb bulb-blue"></div>
+
+        <div class="bulb bulb-red bulb-burned-out"></div>
+        <div class="bulb bulb-green"></div>
+        <div class="bulb bulb-blue"></div>
+    </div>
+</body>
+
+</html>
